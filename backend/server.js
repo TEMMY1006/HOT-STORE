@@ -5,22 +5,30 @@ const express = require("express");
 const cors = require("cors");
 const helmet = require("helmet");
 const db = require("./database");
+
 const productsRoutes = require("./routes/products.js");
 const adminRoutes = require("./routes/admin.js");
 const ordersRoutes = require("./routes/orders.js");
 
 const app = express();
 
+// Security
 app.use(helmet());
 
+// CORS configuration
+const allowedOrigins = [
+    process.env.CUSTOMER_ORIGIN,
+    process.env.ADMIN_ORIGIN
+].filter(Boolean);
+
 app.use(cors({
-    origin: [
-        process.env.CUSTOMER_ORIGIN,
-        process.env.ADMIN_ORIGIN
-    ].filter(Boolean)
+    origin: allowedOrigins
 }));
 
+// Middleware
 app.use(express.json());
+
+// API routes
 app.use("/api/products", productsRoutes);
 app.use("/api/admin", adminRoutes);
 app.use("/api/orders", ordersRoutes);
@@ -43,6 +51,8 @@ app.get("/api/health", (req, res) => {
             message: "H.O.T STORE backend and database are working!"
         });
     } catch (error) {
+        console.error("Database health check failed:", error);
+
         res.status(500).json({
             success: false,
             message: "Database connection failed"
@@ -58,8 +68,9 @@ app.use((req, res) => {
     });
 });
 
+// Server configuration
 const PORT = process.env.PORT || 3000;
 
-app.listen(PORT, () => {
-    console.log(`H.O.T STORE backend running at http://localhost:${PORT}`);
+app.listen(PORT, "0.0.0.0", () => {
+    console.log(`H.O.T STORE backend running on port ${PORT}`);
 });
