@@ -1,0 +1,15 @@
+{
+  "name": "hot-store",
+  "version": "1.0.0",
+  "description": "H.O.T Store E-commerce Website",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js"
+  },
+  "dependencies": {
+    "better-sqlite3": "^12.2.0",
+    "dotenv": "^16.4.7",
+    "express": "^5.1.0"
+  }
+}

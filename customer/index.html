@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>H.O.T STORE | Shop Beyond Limits</title>
+
+    <meta name="description"
+          content="Shop fashion, electronics, accessories and more at H.O.T STORE.">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Outfit:wght@400;500;600;700;800&display=swap"
+          rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<header class="header">
+    <a href="#" class="logo">H.<span>O.T</span> STORE</a>
+
+    <nav class="nav" id="navigation">
+        <a href="#home">Home</a>
+        <a href="#shop">Shop</a>
+        <a href="#categories">Categories</a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
+    </nav>
+
+    <div class="header-actions">
+        <button class="cart-button" onclick="toggleCart()">
+            <span>Bag</span>
+            <span class="cart-count" id="cartCount">0</span>
+        </button>
+
+        <button class="menu-button" onclick="toggleMenu()">☰</button>
+    </div>
+</header>
+
+<main>
+
+<section class="hero" id="home">
+
+    <div class="hero-content">
+        <span class="eyebrow">WELCOME TO H.O.T STORE</span>
+
+        <h1>
+            Good finds.<br>
+            <span>Better living.</span>
+        </h1>
+
+        <p>
+            Discover amazing products, exciting deals and everyday
+            essentials. Everything you love, all in one place.
+        </p>
+
+        <a href="#shop" class="primary-button">
+            Explore collection →
+        </a>
+
+        <div class="hero-note">
+            <span>✦ Quality products</span>
+            <span>✦ Easy shopping</span>
+        </div>
+    </div>
+
+    <div class="hero-image">
+        <img
+          src="https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=1200"
+          alt="Beautiful modern shopping store">
+
+        <div class="floating-card">
+            <span>YOUR NEXT FAVOURITE</span>
+            <strong>Starts here.</strong>
+        </div>
+    </div>
+
+</section>
+
+<section class="benefits">
+    <div>🚚 <strong>Easy Delivery</strong><small>Convenient shipping</small></div>
+    <div>🔒 <strong>Secure Checkout</strong><small>Protected payments</small></div>
+    <div>⭐ <strong>Quality Finds</strong><small>Products worth buying</small></div>
+    <div>💬 <strong>Customer Support</strong><small>We're here to help</small></div>
+</section>
+
+<section class="section categories-section" id="categories">
+
+    <div class="section-heading">
+        <div>
+            <span class="eyebrow">EXPLORE OUR COLLECTION</span>
+            <h2>Shop by category</h2>
+        </div>
+    </div>
+
+    <div class="category-grid">
+        <button class="category-card" onclick="filterCategory('Fashion')">
+            <img src="https://images.unsplash.com/photo-1483985988355-763728e1935b?w=600" alt="Fashion">
+            <span>Fashion ↗</span>
+        </button>
+
+        <button class="category-card" onclick="filterCategory('Electronics')">
+            <img src="https://images.unsplash.com/photo-1498049794561-7780e7231661?w=600" alt="Electronics">
+            <span>Electronics ↗</span>
+        </button>
+
+        <button class="category-card" onclick="filterCategory('Footwear')">
+            <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=600" alt="Footwear">
+            <span>Footwear ↗</span>
+        </button>
+
+        <button class="category-card" onclick="filterCategory('Accessories')">
+            <img src="https://images.unsplash.com/photo-1526170375885-4d8ecf77b99f?w=600" alt="Accessories">
+            <span>Accessories ↗</span>
+        </button>
+    </div>
+</section>
+
+<section class="section shop-section" id="shop">
+
+    <div class="section-heading shop-heading">
+        <div>
+            <span class="eyebrow">HANDPICKED FOR YOU</span>
+            <h2>Discover our products</h2>
+            <p>Find something you'll absolutely love.</p>
+        </div>
+
+        <input
+            type="search"
+            id="searchInput"
+            placeholder="Search products..."
+            oninput="searchProducts()">
+    </div>
+
+    <div class="filters">
+        <button class="filter active" onclick="filterCategory('All', this)">All</button>
+        <button class="filter" onclick="filterCategory('Fashion', this)">Fashion</button>
+        <button class="filter" onclick="filterCategory('Electronics', this)">Electronics</button>
+        <button class="filter" onclick="filterCategory('Footwear', this)">Footwear</button>
+        <button class="filter" onclick="filterCategory('Accessories', this)">Accessories</button>
+    </div>
+
+    <div class="product-grid" id="productGrid">
+        <p>Loading products...</p>
+    </div>
+
+</section>
+
+<section class="promo">
+    <div>
+        <span class="eyebrow">THE H.O.T EXPERIENCE</span>
+        <h2>Make every purchase count.</h2>
+        <p>Explore products that bring style, convenience and value into your everyday life.</p>
+        <a href="#shop" class="light-button">Shop now →</a>
+    </div>
+
+    <img
+      src="https://images.unsplash.com/photo-1555529669-e69e7aa0ba9a?w=900"
+      alt="Shopping collection">
+</section>
+
+<section class="section about-section" id="about">
+    <span class="eyebrow">OUR STORY</span>
+    <h2>Welcome to H.O.T STORE.</h2>
+    <p>
+        H.O.T STORE is an import business focused on bringing customers
+        exciting products across fashion, electronics, accessories and
+        everyday lifestyle essentials. We believe shopping should be
+        simple, enjoyable and convenient.
+    </p>
+</section>
+
+<section class="newsletter">
+    <div>
+        <span class="eyebrow">STAY IN THE LOOP</span>
+        <h2>Good things are coming.</h2>
+        <p>Stay updated with new arrivals and exciting offers.</p>
+    </div>
+
+    <form onsubmit="subscribeNewsletter(event)">
+        <input type="email" placeholder="Enter your email" required>
+        <button type="submit">Subscribe →</button>
+    </form>
+</section>
+
+</main>
+
+<footer id="contact">
+    <div>
+        <a href="#" class="logo">H.<span>O.T</span> STORE</a>
+        <p>Good finds. Better living.</p>
+    </div>
+
+    <div>
+        <strong>Explore</strong>
+        <a href="#home">Home</a>
+        <a href="#shop">Shop</a>
+        <a href="#categories">Categories</a>
+    </div>
+
+    <div>
+        <strong>Customer care</strong>
+        <a href="mailto:yourstore@email.com">Email us</a>
+        <a href="#contact">Contact us</a>
+    </div>
+
+    <div>
+        <strong>Follow us</strong>
+        <a href="#">Instagram</a>
+        <a href="#">Facebook</a>
+    </div>
+
+    <p class="copyright">
+        © 2026 H.O.T STORE. All rights reserved.
+    </p>
+</footer>
+
+<!-- CART DRAWER -->
+
+<div class="overlay" id="overlay" onclick="toggleCart()"></div>
+
+<aside class="cart-drawer" id="cartDrawer">
+
+    <div class="cart-header">
+        <h2>Your shopping bag</h2>
+        <button onclick="toggleCart()">✕</button>
+    </div>
+
+    <div id="cartItems" class="cart-items">
+        Your bag is empty.
+    </div>
+
+    <div class="cart-summary">
+        <div>
+            <span>Subtotal</span>
+            <strong id="subtotal">₦0</strong>
+        </div>
+
+        <div>
+            <span>Delivery</span>
+            <strong id="delivery">₦0</strong>
+        </div>
+
+        <div class="total">
+            <span>Total</span>
+            <strong id="total">₦0</strong>
+        </div>
+
+        <button class="checkout-button" onclick="openCheckout()">
+            Proceed to checkout →
+        </button>
+    </div>
+
+</aside>
+
+<!-- CHECKOUT MODAL -->
+
+<div class="modal" id="checkoutModal">
+    <div class="modal-content">
+
+        <button class="close-modal" onclick="closeCheckout()">✕</button>
+
+        <span class="eyebrow">ALMOST YOURS</span>
+        <h2>Complete your order</h2>
+
+        <form id="checkoutForm">
+
+            <label>Full name</label>
+            <input name="customer" type="text" required placeholder="Your full name">
+
+            <label>Email address</label>
+            <input name="email" type="email" required placeholder="example@email.com">
+
+            <label>Phone number</label>
+            <input name="phone" type="tel" required placeholder="08012345678">
+
+            <label>Delivery address</label>
+            <textarea name="address" required placeholder="Full delivery address"></textarea>
+
+            <div class="checkout-total">
+                Order total: <strong id="checkoutTotal">₦0</strong>
+            </div>
+
+            <label>Choose payment method</label>
+
+            <select name="provider" required>
+                <option value="">Select payment method</option>
+                <option value="paystack">Pay with Paystack</option>
+                <option value="flutterwave">Pay with Flutterwave</option>
+            </select>
+
+            <button class="checkout-button" type="submit" id="payButton">
+                Continue to payment →
+            </button>
+
+        </form>
+    </div>
+</div>
+
+<!-- NOTIFICATION -->
+
+<div class="toast" id="toast"></div>
+
+<script src="script.js"></script>
+<script src="server.js"></script>
+
+</body>
+</html>
