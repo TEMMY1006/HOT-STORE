@@ -1,13 +1,25 @@
 
 const Database = require("better-sqlite3");
 const path = require("path");
+const fs = require("fs");
 
-const db = new Database(path.join(__dirname, "hotstore.sqlite"));
+// Database location
+const dbPath = process.env.DATABASE_PATH ||
+    path.join(__dirname, "hotstore.sqlite");
 
+// Ensure database directory exists
+fs.mkdirSync(path.dirname(dbPath), {
+    recursive: true
+});
+
+// Connect to database
+const db = new Database(dbPath);
+
+// Database settings
 db.pragma("journal_mode = WAL");
 db.pragma("foreign_keys = ON");
 
-// Products table
+// Create tables
 db.exec(`
   CREATE TABLE IF NOT EXISTS products (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -56,5 +68,6 @@ db.exec(`
 `);
 
 console.log("H.O.T STORE database connected!");
+console.log("Database location:", dbPath);
 
 module.exports = db;
